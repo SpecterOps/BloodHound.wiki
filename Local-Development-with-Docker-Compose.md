@@ -1,3 +1,5 @@
+# Note: this documentation is valid for the changes coming in https://github.com/SpecterOps/BloodHound/pull/28
+
 # Overview
 
 BloodHound CE contains a development Docker Compose setup that focuses on making it easy to validate changes to the application in development mode. The following features are available:
