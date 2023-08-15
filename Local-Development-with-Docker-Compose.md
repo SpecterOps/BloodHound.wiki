@@ -58,7 +58,9 @@ The best way to interact with our dev environment is using `just`. There are a n
 
 * **Q: I'm getting an error related to writing the `go.work.sum` file, how do I fix it?**
 * A: Run `just build -v` to do a local build of the system. This will update your local `go.work.sum` file for you. Since the container uses the same `go.work.sum` that you have locally, it needs to be up to date. A better solution is in the works, but making the volume not read-only brings a lot of headaches so this needs to be fixed with better tooling outside of Docker.
+
 * **Q: My dev databases are broken, how can I rebuild them?**
 * A: Run `just bh-clear-volumes` to reset all your volumes and then start your dev back up
+
 * **Q: I've made a change to yarn (dependencies, configuration, vite, etc). How do I get those changes in the UI container?**
 * A: If you use `just yarn` when doing yarn actions, the default is to also rebuild the UI container for you. If you've made changes without using `just yarn` and would like to just rebuild the containers, you can do `just bh-dev build bh-ui` to rebuild the UI container. You'll need to restart your containers after rebuilding to see the effect.
