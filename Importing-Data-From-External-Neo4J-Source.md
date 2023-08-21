@@ -1,3 +1,5 @@
+## Overview
+
 If you have a Neo4J database that you'd like to import into BloodHound to reuse directly, our local dev process (and the Docker Compose example) has an environment variable allowing you to target a folder on disk to use as the `/data` directory for Neo4J. For local dev, the environment variable is named `BH_NEO4J_VOLUME` and the default in the `.env.example` is to use `./local-harnesses/data` as the mount point. This mount point path is preferred as it will be automatically ignored by Git. For the user's example docker compose, this variable is named `NEO4J_VOLUME` and is set to look for `./neo4j/data`.
 
 ## Getting a copy of an existing database
