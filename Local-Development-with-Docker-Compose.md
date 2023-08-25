@@ -13,7 +13,7 @@ The following is a map of where you can find the configuration files that govern
 * `docker-compose.testing.yml`: this is the entrypoint used to run our testing databases (they autorestart by default, so they're a set and forget configuration)
 * `.air.toml`: defines how to run the API with hot reloading enabled using `cosmtrek/air`
 * `.air.debug.toml`: defines how to run the API in debugging mode with hot reloading enabled using `cosmtrek/air`
-* `tools/docker-compose/`: contains our dockerfiles used to build the development images and any supporting files they need
+* `tools/docker-compose/`: contains our Dockerfiles used to build the development images and any supporting files they need
 * `local-harnesses/`: contains templates for configuration files compatible with this system (as well as local only copies of the actual configuration files you use)
 
 # Configuration
@@ -22,9 +22,9 @@ If you're getting started for the first time, or want to reset your configuratio
 
 ## Environment File
 
-We have a `.env.example` file available that enumerates the environment variables that the docker compose services support. This includes options like service port forwards (in case you have other things running on the default ports), changing the service hostnames, setting which `build.config.json` file you would like to have read when starting up (allows you to have multiple config files and easily switch which is being read on each run), and changing database credentials.
+We have a `.env.example` file available that enumerates the environment variables that the docker compose services support. This includes options like service port forwards (in case you have other things running on the default ports), changing the service hostnames, changing which `build.config.json` file you would like to have read when starting up (allows you to have multiple config files and easily switch which is being read on each run), and changing database credentials.
 
-It can be used by copying it to `.env` and modifying as needed. Note that you don't need to keep all the environment variables in your local copy, and can instead allow docker compose to use the defined defaults for anything you don't want to change. The defaults in `.env.example` should generally be kept in sync with the defaults defined in `docker-compose.dev.yml`.
+It can be used by copying any values you want to `.env` and modifying as needed. Note that you don't need to keep all the environment variables in your local copy, and can instead allow docker compose to use the defined defaults for anything you don't want to change. The defaults in `.env.example` should generally be kept in sync with the defaults defined in `docker-compose.dev.yml`.
 
 ## Build Configuration
 
