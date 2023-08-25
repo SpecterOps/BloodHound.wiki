@@ -40,17 +40,22 @@ The testing databases are defined in `docker-compose.testing.yml` and there's a 
 
 The best way to interact with our dev environment is using `just`. There are a number of `just` commands tailored to different development needs, including:
 
-* `just init`: ensures that your environment is initialized, including your default `build.config.json` and `integreation.config.json` files
+* `just init`: ensures that your environment is initialized, including your default `build.config.json` and `integration.config.json` files
+* `just bh-dev`: runs services in development mode with hot reloading enabled
+    * By default, the application is available at `bloodhound.localhost`
+    * By default, Neo4J’s web interface can be accessed at `neo4j.localhost` with the default user:password being neo4j:bloodhoundcommunityedition
+    * This recipe allows running other `docker compose` commands, such as `build` and `down`. Use it rather than invoking `docker compose` directly to ensure the right profiles are being selected
+* `just bh-debug`: runs services in debug mode with hot reloading enabled
+    * Works pretty much exactly like `bh-dev`, except that the API container is run with `dlv` and it will not start the actual API service until you attach a debugger (to ensure it’s easy to debug the startup sequence or other items that might try to race you).
+    * BHCE’s debug port is `3456` and there’s a built in configuration for debugging in VS Code under the name `Docker Compose Debug`
+    * Hot reloading will cause the debugger to detach, which is an unfortunate limitation. However, the API still won't start back up until you reattach and doing so is usually pretty fast, so it shouldn't interrupt flows too much (you don't want to be changing code while a debugger is active anyway)
+* `just bh-clear-volumes`: runs `docker compose down -v` against your development containers, removing all data from the database and caching volumes
+    * Useful when something breaks and you need a clean start
 * `just bh-testing`: runs the integration testing containers for you
     * Defaults to running `up -d`, so will run in the background
     * This recipe allows running other `docker compose` commands, such as `build` and `down`. Use it rather than invoking `docker compose` directly to ensure the right profiles are being selected
-* `just bh-dev`: runs services in development mode with hot reloading enabled
-    * By default, the application is available at `bloodhound.localhost`
-    * This recipe allows running other `docker compose` commands, such as `build` and `down`. Use it rather than invoking `docker compose` directly to ensure the right profiles are being selected
 * `just bh-testing-clear-volumes`: runs `docker compose down -v` against the testing containers, removing all data from the database volumes
     * Useful when you just need your testing databases wiped clean
-* `just bh-clear-volumes`: runs `docker compose down -v` against your development containers, removing all data from the database and caching volumes
-    * Useful when something breaks and you need a clean start
 
 # FAQ
 
