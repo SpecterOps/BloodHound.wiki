@@ -6,7 +6,7 @@ BloodHound CE is a security tool that uses graph theory to reveal the hidden and
 If you're visiting this wiki as a BloodHound user, we highly recommend checking out our [official documentation](https://support.bloodhoundenterprise.io/hc/en-us/articles/9227229126555-Welcome-to-BloodHound-). These pages hold a wealth of knowledge around setup,
 usage, and best practices for BloodHound CE and Enterprise, as most information is interchangeable between the two versions.
 
-If the docs still didn't have an answer then feel free to reach out to us or the Community for help. You can check out the [Contact]() page for more information.
+If the docs still didn't have an answer then feel free to reach out to us or the Community for help. You can check out the [Contact](https://github.com/SpecterOps/BloodHound/wiki/Contact) page for more information.
 
 ## Quick Start
 
@@ -19,4 +19,4 @@ The easiest way to get up and running is to use our pre-configured Docker Compos
 
 ## Development
 
-Details on setting up the BloodHound CE development environment and contributing code can be found on the [Development page](TODO: Link to development wiki).
+Details on setting up the BloodHound CE development environment and contributing code can be found on the [Development page](https://github.com/SpecterOps/BloodHound/wiki/Development).
