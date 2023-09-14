@@ -20,7 +20,7 @@ First, thank you so much for considering a code contribution to BloodHound Commu
 
 The following are some general guidelines to follow while writing and submitting your PRs. Following these should make merging the PR faster and easier.
 
-If you need to get you development environment set up you should check out the guide [here](TODO: Link to development environment guide).
+If you need to get you development environment set up you should check out the guide [here](https://github.com/SpecterOps/BloodHound/wiki/Development#running-the-development-environment).
 
 ### Git Configuration and Etiquette
 
@@ -55,4 +55,4 @@ In-line comments are helpful for explaining why non-obvious code paths are used 
 
 API updates should be documented in our OpenAPI specs located at `cmd/api/src/docs/json/`. Schema definitions are stored in the `cmd/api/src/docs/json/definitions/` folder and then referenced within the endpoint definitions, which are stored in `cmd/api/src/docs/json/paths/v2/`. Please follow [OpenAPI v3.0](https://swagger.io/specification/) specification standards when updating API documentation. More information can be on the [Code page](TODO: Link to API documentation on code page).
 
-Lastly, if appropriate your feature may need to be documented on our official documentation page. Please [reach out](TODO: Link to contact section) to the BloodHound team to discuss further.
+Lastly, if appropriate your feature may need to be documented on our official documentation page. Please [reach out](https://github.com/SpecterOps/BloodHound/wiki/Contact) to the BloodHound team to discuss further.
