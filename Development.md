@@ -2,7 +2,7 @@
 
 There are 3 methods for starting up the BloodHound CE development environment: running via Docker Compose, running in VSCode via `devcontainer`, or running containers manually. Each of these methods has pre-built `just` commands to easily start and stop the services.
 
-If you are looking to learn more about how the code is structured and generally works please check out the [Code wiki](TODO: Link to code wiki page).
+If you are looking to learn more about how the code is structured and generally works please check out the [Code wiki](https://github.com/SpecterOps/BloodHound/wiki/Code).
 
 ## Prerequisites
 
