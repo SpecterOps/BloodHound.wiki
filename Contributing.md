@@ -42,7 +42,7 @@ Alternatively, you can [install](https://pkg.go.dev/golang.org/x/tools/cmd/goimp
 
 The entire BloodHound test suite will run against your PR once it is submitted. This includes Go unit tests, UI unit tests, and integration tests. All tests must pass for the PR to be landed. 
 
-If you see test failures on GitHub and want to troubleshoot them locally you can run them using the instructions [here](TODO: Link to testing section of development)
+If you see test failures on GitHub and want to troubleshoot them locally you can run them using the instructions [here](https://github.com/SpecterOps/BloodHound/wiki/Development#testing)
 
 Most importantly, please consider adding test coverage around the new feature or bug fix that you are contributing. This will ensure that this new code retains resiliency as the code-base shifts around.
 
@@ -53,6 +53,6 @@ Documentation that is easy to read and understand is key to ensuring your new fe
 Code comments are the first place to begin documentation. Function-level comments are always appreciated for any new functions that are added, especially library functions. The standard [Go Doc format](https://tip.golang.org/doc/comment) is preferred.
 In-line comments are helpful for explaining why non-obvious code paths are used or walking through complex logic in a more human-readable way.
 
-API updates should be documented in our OpenAPI specs located at `cmd/api/src/docs/json/`. Schema definitions are stored in the `cmd/api/src/docs/json/definitions/` folder and then referenced within the endpoint definitions, which are stored in `cmd/api/src/docs/json/paths/v2/`. Please follow [OpenAPI v3.0](https://swagger.io/specification/) specification standards when updating API documentation. More information can be on the [Code page](TODO: Link to API documentation on code page).
+API updates should be documented in our OpenAPI specs located at `cmd/api/src/docs/json/`. Schema definitions are stored in the `cmd/api/src/docs/json/definitions/` folder and then referenced within the endpoint definitions, which are stored in `cmd/api/src/docs/json/paths/v2/`. Please follow [OpenAPI v3.0](https://swagger.io/specification/) specification standards when updating API documentation. More information can be on the [Code page](https://github.com/SpecterOps/BloodHound/wiki/Code#api-documentation).
 
 Lastly, if appropriate your feature may need to be documented on our official documentation page. Please [reach out](https://github.com/SpecterOps/BloodHound/wiki/Contact) to the BloodHound team to discuss further.
