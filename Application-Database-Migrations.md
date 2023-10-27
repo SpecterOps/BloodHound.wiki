@@ -46,7 +46,8 @@ The following is a template to follow for documenting your manual migration test
 	3. `just bh-dev` (wait for server to start, then proceed)
 3. Input example dataset (see below)
 4. Test the migration directly
-	1. In your database, go to migrations and delete the row with version set to `v999.999.999`. If this is the only row in your database (which is likely, add a new row with the last release tag given from `just show` using `INSERT INTO migrations (major, minor, patch) VALUES (<major>, <minor>, <patch>)` where major/minor/patch are the integers you get from the last release tag.
+	1. In your database, go to migrations and delete the row with version set to `v999.999.999`
+		1. If this is the only row in your database (which is likely, add a new row with the last release tag given from `just show` using `INSERT INTO migrations (major, minor, patch) VALUES (<major>, <minor>, <patch>)` where major/minor/patch are the integers you get from the last release tag.
 	2. Stop currently running `bh-dev` (`ctrl+c` or `just bh-dev stop`)
 	3. Checkout this branch
 	4. `just bh-dev` to start the server and run migrations
