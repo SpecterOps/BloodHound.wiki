@@ -11,7 +11,7 @@ The loss of Gorm's AutoMigrate functionality adds some cognitive overhead. Simpl
 Our models currently live in `cmd/api/src/model`. The current reality of the app is that models are often multipurpose, meaning you'll find plenty of models that are designed for use as JSON models in the API layer and as Gorm models at the database layer. Any modification to these models must be understood by the engineer making the modifications and the appropriate database schema changes need to be written as a stepwise migration.
 ### Stepwise Migrations
 
-Our stepwise migrations can be found under `cmd/api/src/database/migration/migrations`. Stepwise migrations are intended to take on the name of the next semver release that they are expected to be a part of. For example, if the current version is `v5.5.0`, and the next release is expected to be a feature release, the stepwise migration should be named `v5.6.0`. If the next release were to be a patch release (like a hotfix), it would be `v5.5.1` instead. Migration names may be changed later if the release they belong to is moved or requires a different version bump than expected, but the current target should be determined when writing the migration. Afterall, others may also be adding migrations to the same release cycle, so sharing that file will be important.
+Our stepwise migrations can be found under `cmd/api/src/database/migration/migrations`. Stepwise migrations are intended to take on the name of the next semver release that they are expected to be a part of. If you are unsure what the previous release semver is, run `just show` after pulling the latest `main` and it will give you the last tagged version. For example, if the current version is `v5.5.0`, and the next release is expected to be a feature release, the stepwise migration should be named `v5.6.0`. If the next release were to be a patch release (like a hotfix), it would be `v5.5.1` instead. Migration names may be changed later if the release they belong to is moved or requires a different version bump than expected, but the current target should be determined when writing the migration. Afterall, others may also be adding migrations to the same release cycle, so sharing that file will be important.
 
 Stepwise migrations should be written as concise, deterministic, and idempotent SQL targeting Postgres. Testing should be done both manually against the database using a database tool like DBeaver or `psql`, as well as through migration (see Testing Migrations for detailed steps).
 
@@ -46,7 +46,7 @@ The following is a template to follow for documenting your manual migration test
 	3. `just bh-dev` (wait for server to start, then proceed)
 3. Input example dataset (see below)
 4. Test the migration directly
-	1. In your database, go to migrations and delete the row with version set to `v999.999.999`
+	1. In your database, go to migrations and delete the row with version set to `v999.999.999`. If this is the only row in your database (which is likely, add a new row with the last release tag given from `just show` using `INSERT INTO migrations (major, minor, patch) VALUES (<major>, <minor>, <patch>)` where major/minor/patch are the integers you get from the last release tag.
 	2. Stop currently running `bh-dev` (`ctrl+c` or `just bh-dev stop`)
 	3. Checkout this branch
 	4. `just bh-dev` to start the server and run migrations
