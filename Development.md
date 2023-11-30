@@ -152,7 +152,7 @@ For debugging in a JetBrains IDE:
 -   Port: `3456`
 -   On disconnect: `Leave it running`
 
-## FAQ
+# FAQ
 
 **Q: I'm getting an error related to writing the `go.work.sum` file, how do I fix it?**  
 A: Run `just build -v` to do a local build of the system. This will update your local `go.work.sum` file for you. Since the container uses the same `go.work.sum` that you have locally, it needs to be up to date. A better solution is in the works, but making the volume not read-only brings a lot of headaches so this needs to be fixed with better tooling outside of Docker.
