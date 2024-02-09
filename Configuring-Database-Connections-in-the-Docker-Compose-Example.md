@@ -1,4 +1,3 @@
-# Configuring Database Connections
 ## Environment Variables
 
 Users can alter their database auth credentials with the following environment variables:
