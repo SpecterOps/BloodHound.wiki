@@ -32,6 +32,48 @@ Lastly, we ask that you use brief, but detailed, commit messages when writing yo
 see the reasoning and details included in a particular change. Another habit that will help the PR reviewer is authoring smaller, frequent commits as 
 opposed to a giant single commit containing all of your changes. 
 
+### PR Etiquette
+
+#### Reviewers
+
+If you are participating in the review of a PR then you should add yourself to the Reviewers list. It sends appropriate notifications to all reviewers when the PR author requests an additional review after making changes, so be sure to use that button within GitHub when you are ready for an additional look.
+
+It should be noted that the presence of a reviewer on a PR should not dissuade others from also reviewing the PR. The more eyes the better.
+
+Authors can also assign specific reviewers to a PR if there is a desire for that person to perform a review.
+
+If you will no longer be reviewing a PR for some reason, then please try to remember to remove yourself as a Reviewer.
+
+#### Communication
+GitHub should be viewed not just as a repository of code, but also as a repository of knowledge. PRs can contain a wealth of information and context on top of the code itself and comments within it. Ensuring that relevant information is captured within can serve as a great resource to our future selves and new engineers when trying to understand why something was implemented a certain way.
+
+* PR descriptions should be sure to include a brief description of the features or fixes being added as well as any relevant context on why important decisions were made.
+
+* Self-posting insight on specific pieces of code can provide valuable insight outside of code comments.
+
+  * [Example](https://github.com/SpecterOps/BloodHound/pull/296#discussion_r1445318622)
+
+* If additional related fixes were thrown into a PR be sure to call those out in the description. Avoid doing unrelated refactors within the same PR as this adds mental overhead. Instead, create a separate PR .
+
+#### Labels
+Please use the available labels on your PRs to help easily indicate state outside of the built-in GitHub statuses.
+
+* [api](https://github.com/SpecterOps/BloodHound/labels/api) - This label is to easily identify that a PR contains changes to the backend API code. The goal is to provide an easy way for primarily backend engineers to select PRs to review.
+
+* [blocked](https://github.com/SpecterOps/BloodHound/labels/blocked) - Apply this label if there is some factor preventing the PR from being merged.
+
+* [help wanted](https://github.com/SpecterOps/BloodHound/labels/help%20wanted) - Use this label when you need help from an additional engineer. This could be to answer questions or just to get some extra hands to get the PR ready to go.
+
+* [infrastructure](https://github.com/SpecterOps/BloodHound/labels/infrastructure) - This label is to easily identify that a PR contains changes to the infrastructure code, such as CI/CD or Docker. The goal is to provide an easy way for engineers who have a specialty in this area to select PRs to review.
+
+* [work in progress](https://github.com/SpecterOps/BloodHound/labels/work%20in%20progress) - This label should be added to PRs that are still working through some issues or suggestions. The goal here is to indicate that the PR was initially considered complete, but significant additional work must be done before being ready for re-review.
+
+  * The goal here is to avoid confusion with GitHub’s built-in statuses. After a PR is marked as “Approved” or “Changes Requested” the status will not update on the main /prs page. This can make it difficult to tell if it is looking for further review or if the author is still making changes.
+
+* [user interface](https://github.com/SpecterOps/BloodHound/labels/user%20interface) - This label is to easily identify that a PR contains changes to the frontend UI code. The goal is to provide an easy way for primarily frontend engineers to select PRs to review.
+
+* [tooling](https://github.com/SpecterOps/BloodHound/labels/tooling) - This label is for changesets that add/remove/update developer tooling (Docker Compose files, Beagle, St Bernard, GraphGen, etc).
+
 ### Code Style and Formatting
 
 BloodHound CE follows standard Go [styling](https://google.github.io/styleguide/go/) and [formatting](https://go.dev/doc/effective_go) practices. Please ensure that `gofmt` is run against your code before pushing up the PR by running `gofmt -s -w` from the root directory. 
