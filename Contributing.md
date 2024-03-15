@@ -40,8 +40,6 @@ If you are participating in the review of a PR then you should add yourself to t
 
 It should be noted that the presence of a reviewer on a PR should not dissuade others from also reviewing the PR. The more eyes the better.
 
-Authors can also assign specific reviewers to a PR if there is a desire for that person to perform a review.
-
 If you will no longer be reviewing a PR for some reason, then please try to remember to remove yourself as a Reviewer.
 
 #### Communication
