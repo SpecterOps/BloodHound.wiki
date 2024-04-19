@@ -77,13 +77,13 @@ The best way to interact with our dev environment is using `just`. There are a n
     * Works pretty much exactly like `bh-dev`, except that the API container is run with `dlv` and it will not start the actual API service until you attach a debugger (to ensure it’s easy to debug the startup sequence or other items that might try to race you).
     * BHCE’s debug port is `3456` and there’s a built in configuration for debugging in VS Code under the name `Docker Compose Debug`
     * Hot reloading will cause the debugger to detach, which is an unfortunate limitation. However, the API still won't start back up until you reattach and doing so is usually pretty fast, so it shouldn't interrupt flows too much (you don't want to be changing code while a debugger is active anyway)
-* `just bh-clear-volumes`: runs `docker compose down -v` against your development containers, removing all data from the database and caching volumes
-    * Useful when something breaks and you need a clean start
 * `just bh-testing`: runs the integration testing containers for you
     * Defaults to running `up -d`, so will run in the background
     * This recipe allows running other `docker compose` commands, such as `build` and `down`. Use it rather than invoking `docker compose` directly to ensure the right profiles are being selected
-* `just bh-testing-clear-volumes`: runs `docker compose down -v` against the testing containers, removing all data from the database volumes
-    * Useful when you just need your testing databases wiped clean
+
+### Clearing volumes
+
+If you need to reset your databases, just use one of the above `just` commands with `down -v`. This will down the containers and remove the backing volumes, giving you a clean slate.
 
 ## Devcontainer
 
@@ -158,7 +158,7 @@ For debugging in a JetBrains IDE:
 A: Run `just build -v` to do a local build of the system. This will update your local `go.work.sum` file for you. Since the container uses the same `go.work.sum` that you have locally, it needs to be up to date. A better solution is in the works, but making the volume not read-only brings a lot of headaches so this needs to be fixed with better tooling outside of Docker.
 
 **Q: My dev databases are broken, how can I rebuild them?**  
-A: Run `just bh-clear-volumes` to reset all your volumes and then start your dev back up
+A: Run `just bh-dev down -v` to reset all your volumes and then start dev again
 
 **Q: I've made a change to yarn (dependencies, configuration, vite, etc). How do I get those changes in the UI container?**  
 A: If you use `just yarn` when doing yarn actions, the default is to also rebuild the UI container for you. If you've made changes without using `just yarn` and would like to just rebuild the containers, you can do `just bh-dev build bh-ui` to rebuild the UI container. You'll need to restart your containers after rebuilding to see the effect.
