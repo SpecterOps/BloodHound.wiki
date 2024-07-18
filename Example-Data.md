@@ -20,3 +20,4 @@ File: [azure_example_data.zip](azure_example_data.zip)
 This example environment includes:
 
 - Full collection of an Azure environment
+- Support for user-sync hybrid paths when ingested alongside the example AD data
