@@ -1,4 +1,4 @@
-# BloodHound Sample Data
+# BloodHound Example Data
 
 The BloodHound team has provide some sample data for testing the tool without performing a SharpHound or AzureHound collection. The sample data sets are outlined below.
 
