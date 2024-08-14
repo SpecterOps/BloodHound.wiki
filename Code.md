@@ -38,18 +38,7 @@
 We use swagger to show our API documentation alongside our GUI. You can access these docs in your local dev environment
 at http://bloodhound.localhost/ui/api-explorer
 
-### Updating API endpoint documentation
-
-Our API documentation is generated from `{bhce}/cmd/api/src/docs`. The directories in `json` are split according to
-the `definitions` section and the `paths` section of the swagger document.
-
--   `definitions` are used to document any struct types that get exposed to the API, such as error and response structs.
-    -   The `definitions` directory splits its JSON across multiple files based on the package each struct comes from (`definitions.json` is used as a catch-all)
--   `paths` are used for all endpoint documentation
-    -   The `paths` directory splits its JSON across multiple files based on the endpoint's tag (the collection of endpoints it belongs to).
-
-Documentation is automatically generated from these files whenever the API service is spun up, so they'll show up in the
-swagger docs as soon as you build the API service again. No other magic required.
+Please check out our [OpenAPI Spec Guide](https://github.com/SpecterOps/BloodHound/wiki/OpenAPI-Spec-Guide) to learn more about how we author and utilize OpenAPI spec in BloodHound.
 
 # Tests
 
