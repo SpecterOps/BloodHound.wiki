@@ -128,7 +128,84 @@ There are also cases where a request might be very specially crafted and does no
 You may also notice the use of `allOf`. This is a special property of OpenAPI schema that allows you to merge multiple schemas together (aka composition). The most common use for this is for defining a model with an ID and timestamp fields by merging `model.components.int64.id.yaml`, `model.components.timestamps.yaml`, and the specific model properties. This way you don't have to manually redefine the id, created_at, updated_at, and deleted_at fields on every model schema you create.
 
 ### Responses
-WIP
+These files describe [Response Objects](https://spec.openapis.org/oas/v3.0.3#response-object). These files have been genericized to cover most situations not related to a 200 response. There are also a few versions of 2xx responses for special cases, such as "no content" or non-JSON responses.
 
 ### Paths
-WIP
+These files describe [Path Item Objects](https://spec.openapis.org/oas/v3.0.3#path-item-object). The file naming convention here also follows the dot-notation followed above (instead of subdirectories), but with a slight difference. Each file is named using this convention:
+```
+paths/{tag-group}.{url.path.with.params}.yaml
+```
+This may seem strange at first, but there is a reason for it. The main part of the file name is based on the endpoint's URL path, including any URL params that may exist. This makes it easy to identify the path file you are looking for if you know the URL of the endpoint you are working with, and it also helps visually identify errors in path refs in the main openapi.yaml file. Prepended to this is a tag group. OpenAPI spec document renderers have the ability to group different endpoints based on tags. Prepending a tag nickname to each endpoint with similar tags helps to visually identify which path files are in the same group. To help understand this, here is a breakdown of a few path file names:
+```yaml
+/api/v2/spec:
+  tag: API Info (api-info)
+  url: spec
+  filename: api-info.spec.yaml
+/api/v2/version:
+  tag: API Info (api-info)
+  url: version
+  filename: api-info.version.yaml
+/api/v2/bloodhound-users/{user_id}:
+  tag: BloodHound Users (bh-users)
+  url: bloodhound-users/{user_id}
+  filename: bh-users.bloodhound-user.id.yaml
+/api/v2/bloodhound-users/{user_id}/mfa:
+  tag: BloodHound Users (bh-users)
+  url: bloodhound-users/{user_id}/mfa
+  filename: bh-users.bloodhound-users.id.mfa.yaml
+```
+
+When working on a path file, it may have one or more operations based on what HTTP verbs the endpoint supports. For example, an endpoint for `/users` may have a GET operation for retrieving a list of users, and a POST operation for creating a new user. An endpoint for `/users/{id}` might have 3 operations; GET for retrieving the user, PUT for updating the user, and DELETE for removing the user. All of these operations are defined in the same path file. For paths which have a URL parameter and multiple operations, it is best to define the path param at the top of the file, rather than replicating the definition for each operation individually. This is also true for parameters like the Prefer header. Each operation must have a unique `operationId`, a string that roughly describes what the VERB+ENDPOINT does. Think of this like a function name:  GetUser, CreateUser, DeleteUser, etc.
+
+Some common parameters you may see:
+```yaml
+# For your copy-paste convenience:
+
+# Path level
+- $ref: './../parameters/header.prefer.yaml'
+- $ref: './../parameters/path.object-id.yaml'
+
+# Operation level
+- $ref: './../parameters/query.created-at.yaml'
+- $ref: './../parameters/query.updated-at.yaml'
+- $ref: './../parameters/query.deleted-at.yaml'
+- $ref: './../parameters/query.skip.yaml'
+- $ref: './../parameters/query.limit.yaml'
+  
+# Filter params with predicates
+- name: sort_by
+  in: query
+  description: Sortable columns are [list_columns_here].
+  schema:
+      $ref: './../schemas/api.params.query.sort-by.yaml'
+- name: [string_param_name]
+  in: query
+  schema:
+    $ref: './../schemas/api.params.predicate.filter.string.yaml'
+- name: [int_param_name]
+  in: query
+  schema:
+    $ref: './../schemas/api.params.predicate.filter.integer.yaml'
+```
+
+When defining responses for an operation, make sure to define all expected responses an endpoint may return. In most cases, this will be one success case, and one or more error cases (different status codes). The way to do this is to look at the handler and check each status code returned for all code paths. Also consider more than just the possible status' that the handlers return. Most endpoints also have auth middleware which can return `401` and `403` before ever making it to the handler, as well as a rate limit middleware that can return a `429`. It is important to capture these cases so the user won't be surprised by unexpected responses.
+
+Most operations should have a custom 2xx success response defined inline (some may use predefined 2xx responses), but most error responses can use generic error response file refs. Some common error responses in many operations:
+```yaml
+# For your copy-paste convenience:
+400:
+  $ref: './../responses/bad-request.yaml'
+401:
+  $ref: './../responses/unauthorized.yaml'
+403:
+  $ref: './../responses/forbidden.yaml'
+404:
+  $ref: './../responses/not-found.yaml'
+429:
+  $ref: './../responses/too-many-requests.yaml'
+500:
+  $ref: './../responses/internal-server-error.yaml'
+```
+
+# Comments & Concerns
+If you find that this documentation is out of date, or you find OpenAPI spec docs that are out of date or don't match the behavior of an endpoint, please create an issue in the repo and let us know!
