@@ -207,5 +207,8 @@ Most operations should have a custom 2xx success response defined inline (some m
   $ref: './../responses/internal-server-error.yaml'
 ```
 
+## Validation & Compilation
+Once you have completed your updates to the OpenAPI source, you will need to validate and compile the JSON spec. The reason for this is because editing and maintaining a spec is easiest with multi-file yaml, but most OpenAPI tooling works best when the spec doc is in single file JSON format. While many tools support multi-file or yaml, they tend to have different opinions about how to specifically implement those features and can result in very different results across tools. We have opted to use Redocly for most of our validation and compilation operations. In JetBrains, validation is built in and the editor will let you know if something is incorrect. For VSCode, the Redocly plugin will alert you when it finds issues. Assuming your editor is happy, the next step is to compile the spec. You can use `just gen-spec`, but this will only validate/compile the spec. This is mostly useful for when you want to test that the spec works with the BloodHound API Explorer page (which is something you should do), but when finalizing work for a PR, it is recommended that you run `just prepare-for-codereview`.
+
 # Comments & Concerns
 If you find that this documentation is out of date, or you find OpenAPI spec docs that are out of date or don't match the behavior of an endpoint, please create an issue in the repo and let us know!
