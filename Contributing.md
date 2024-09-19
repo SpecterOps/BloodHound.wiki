@@ -86,6 +86,19 @@ If you see test failures on GitHub and want to troubleshoot them locally you can
 
 Most importantly, please consider adding test coverage around the new feature or bug fix that you are contributing. This will ensure that this new code retains resiliency as the code-base shifts around.
 
+### Logging Handling
+There are five levels of logging in our codebase.  Below are each type and when they should be used.
+
+**Debug:** Used for detailed diagnostic information that are only present in non-default configurations. 
+
+**Info:** Used to log general information about the application's normal operations, indicating successful actions that don't require further attention.
+
+**Warn:** Used to indicate potential issues or abnormal behavior that may not immediately cause a problem but could in the future. Warn logs highlight non-app-breaking conditions that may require attention but are not critical.
+
+**Error:** Used when an issue occurs that prevents the application from performing a specific task or function correctly. The application can still continue to run, but something failed.
+
+**Fatal:** Used only in cases where the application had to recover from a bad state or abandon significant work, typically during initialization steps or unrecoverable states. Reserved for critical errors that cause the application to crash or stop working entirely, these logs signal that immediate developer attention is needed.
+
 ### Documentation
 
 Documentation that is easy to read and understand is key to ensuring your new feature gets used. There are a number of places where this documentation can be added. We'll leave it up to you to decide where the best location is.
