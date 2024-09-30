@@ -23,3 +23,55 @@ Deploy BloodHound CE quickly with the following steps:
 ## Development
 
 Details on setting up the BloodHound CE development environment and contributing code can be found on the [Development page](https://github.com/SpecterOps/BloodHound/wiki/Development).
+
+## Upcoming Upgrade to Postgres Version 16
+
+BloodHound will soon be targeting Postgres 16 for development. This is part of our ongoing effort to ensure better performance and security, grant us access to new features, and to stay ahead of the release support schedule. Postgres 13's last release is scheduled for November 13th, 2025. As of this writing, it is **not required** to update any pre-existing Postgres deployment to use newer versions of BloodHound.
+
+If you have data that you want to keep, follow the steps below on how to back up and restore your data before the upgrade happens. Once the upgrade is done on the repo, any unbacked data will be lost. If you prefer to upgrade your environment using other methods, links to alternative approaches are provided at the end. 
+
+Otherwise, if you have no concern for data loss, no action is required and the upgrade will proceed automatically.
+
+```
+# 1. First, stop any running containers, navigate to examples/docker-compose/, and start only the database container
+docker compose up app-db
+
+# 2. Change the password encryption from MD5 to SCRAM-SHA-256 format (Postgres 16 defaults to this format)
+docker compose exec app-db sh -c "psql -c \"SET password_encryption = 'scram-sha-256'; ALTER ROLE CURRENT_USER PASSWORD '\${BH_POSTGRES_PASSWORD:-bloodhoundcommunityedition}';\""
+
+# 3. Export existing data via a database dump (while the database container is running)
+docker compose exec app-db pg_dumpall > dump.sql
+
+# 4. Stop with Ctrl+C and remove the database container
+docker compose rm -f app-db
+
+# 5. Remove only the database volume for the Postgres service
+docker volume rm docker-compose_postgres-data
+
+# 6. Edit the docker-compose file from 13.2 to 16 in examples/docker-compose/docker-compose.yml or whatever directory the file is kept
+
+```
+<img width="961" alt="Screenshot 2024-09-30 at 12 20 49 PM" src="https://github.com/user-attachments/assets/763f6824-9605-4818-9f7f-bf4f599eb877">
+
+```
+# 7. Start only the database container
+docker compose up app-db
+
+# 8. Restore the database from the dump file
+docker compose exec -T app-db psql < dump.sql
+
+# 9. Stop the database container with Ctrl+C
+
+# 10. Finally, start all containers
+docker compose up
+```
+
+### Alternative Upgrade Methods
+If you'd prefer to upgrade via alternative methods, check out the following resources:
+
+https://github.com/tianon/docker-postgres-upgrade/tree/master
+
+https://github.com/pgautoupgrade/docker-pgautoupgrade
+
+### Questions or Concerns?
+If you have any questions or need assistance with backing up or restoring your data, please feel free to reach out to the team on our official BloodHound community [Slack](http://bloodhoundhq.slack.com/)! 
