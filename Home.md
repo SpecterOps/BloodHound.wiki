@@ -33,7 +33,9 @@ If you have data that you want to keep, follow the steps below on how to back up
 Otherwise, if you have no concern for data loss, no action is required and the upgrade will proceed automatically.
 
 ```
-# 1. First, stop any running containers, navigate to examples/docker-compose/, and start only the database container
+# 0. Depending on which version you're running, either 13.2 or 16, you may have to run these commands twice. Where each attempt is (1) going from 16 to 13.2, and then (2) back to 16. If you're still on 13.2, you only need to run these commands once. 
+
+# 1. Stop any running containers, navigate to examples/docker-compose/, and start only the database container
 docker compose up app-db
 
 # 2. Change the password encryption from MD5 to SCRAM-SHA-256 format (Postgres 16 defaults to this format)
@@ -48,10 +50,13 @@ docker compose rm -f app-db
 # 5. Remove only the database volume for the Postgres service
 docker volume rm docker-compose_postgres-data
 
-# 6. Edit the docker-compose file from 13.2 to 16 in examples/docker-compose/docker-compose.yml or whatever directory the file is kept
-
+# 6. Edit the docker-compose.yml file in examples/docker-compose/docker-compose.yml or whatever directory the file is kept
 ```
 <img width="961" alt="Screenshot 2024-09-30 at 12 20 49 PM" src="https://github.com/user-attachments/assets/763f6824-9605-4818-9f7f-bf4f599eb877">
+
+Or
+
+<img width="957" alt="Screenshot 2024-10-02 at 3 20 13 PM" src="https://github.com/user-attachments/assets/c2815d01-62b8-4297-9a0f-5ed7b8035018">
 
 ```
 # 7. Start only the database container
