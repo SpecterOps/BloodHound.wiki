@@ -116,5 +116,5 @@ BloodHound supports SAML 2.0 for Single Sign On to authenticate users to your lo
 
 20. And once you click "Continue", you will have successfully logged into bhce via SAML SSO!
 
-# OICD in Bloodhound
+# OIDC in Bloodhound
 Coming soon!
