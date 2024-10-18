@@ -73,14 +73,10 @@ BloodHound supports SAML 2.0 for Single Sign On to authenticate users to your lo
     tr -d '\n' < /path/to/your/cert.pem | pbcopy
     ```
 
-    <img src="https://github.com/user-attachments/assets/1f410ff2-0038-4bd4-8ed1-0e05dad24e64" width="800"/>
+    <img src="https://github.com/user-attachments/assets/c6c35447-ce46-4f2d-a5e2-9c27cad773a8" width="1000"/>
 
-12. Copy the contents of your SP private key into the `"sp_key"` field of your BloodHound coniguration file. You may use the previous command copy and paste the contents, however, ensure your retain the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` header and footer.
 
-    ```
-    # For macos
-    tr -d '\n' < /path/to/your/key.pem | pbcopy
-    ```
+12. Copy and paste the contents of your SP private key into the `"sp_key"` field of your BloodHound coniguration file. However, you need to include newline characters `\n` within the content. And ensure you retain the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` header and footer.
 
 13. The last thing you need to do in authentik is create a new user (the one that will be logging into bhce via saml). Navigate to the left side bar menu under "Directory" and click "Users". Click on the blue "Create" button to get started. You should see these options below:
 
@@ -127,5 +123,5 @@ BloodHound supports SAML 2.0 for Single Sign On to authenticate users to your lo
 
 21. And once you click "Continue", you will have successfully logged into bhce via SAML SSO!
 
-# OIDC in Bloodhound
+# OIDC in BloodHound
 Coming soon!
