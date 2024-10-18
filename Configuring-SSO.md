@@ -61,7 +61,7 @@ BloodHound supports SAML 2.0 for Single Sign On to authenticate users to your lo
 10. In order to leverage your SAML IDP you will need to provide BloodHound with a Service Provider (SP) certificate and key. To quickly generate a self-signed certificate and key you can run the following command:
 
     ```
-    openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365
+    openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes
     ```
 
 11. Copy and paste the contents of your certificate WITHOUT the `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` lines into the `"sp_cert"` field of your BloodHound configuration file (e.g. `build.config.json` for local dev):
