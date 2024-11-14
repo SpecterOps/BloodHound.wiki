@@ -8,7 +8,7 @@ If you are looking to learn more about how the code is structured and generally 
 
 -   [Just](https://github.com/casey/just)
 -   [Python 3.10](https://www.python.org/downloads/)
--   [Go 1.21](https://go.dev/dl/)
+-   [Go 1.23](https://go.dev/dl/)
 -   [Node 22](https://nodejs.dev/en/download/)
 -   [Yarn 3.6](https://yarnpkg.com/getting-started/install)
 -   [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker/Docker Compose compatible runtime)
