@@ -4,7 +4,7 @@ The BloodHound team has provide some sample data for testing the tool without pe
 
 ## AD Example Data
 
-File: [ad_example_data.zip](ad_example_data.zip)
+File: [ad_example_data.zip](https://github.com/user-attachments/files/17799530/ad_example_data.zip)
 
 This example environment includes:
 
@@ -15,7 +15,7 @@ This example environment includes:
 
 ## Azure Example Data
 
-File: [azure_example_data.zip](azure_example_data.zip)
+File: [azurehound_example.zip](https://github.com/user-attachments/files/17799516/azurehound_example.zip)
 
 This example environment includes:
 
