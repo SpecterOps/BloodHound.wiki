@@ -28,6 +28,8 @@ All PR submissions will need to come from a separate branch from `main`. We reco
 
 Also, please ensure that you are branching off of the latest version of `main` from the `SpecterOps/BloodHound` repo. This will ensure everything is built on top of the latest code and also help reduce merge conflicts.
 
+Please be aware, beginning in December 2024 any contribution made to BloodHound or its related projects will require its commits to be signed and verified by GitHub. For information on how to setup a signing key and to sign commits please reference the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification). 
+
 Lastly, we ask that you use brief, but detailed, commit messages when writing your code. These will help with the review process as it will be easier to
 see the reasoning and details included in a particular change. Another habit that will help the PR reviewer is authoring smaller, frequent commits as 
 opposed to a giant single commit containing all of your changes. 
