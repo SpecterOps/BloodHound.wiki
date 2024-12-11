@@ -3,6 +3,7 @@ _In case you find yourself in the unlucky position of working on the `cypher` pa
 
 ## Development Tools
 ### VS Code
+- Prerequisite: make sure you have Java installed locally. The `openjdk-21-jre` package is a good option, though other versions/distros will likely work as well.
 - Install "ANTLR4 grammar syntax support": https://marketplace.visualstudio.com/items?itemName=mike-lischke.vscode-antlr4
 - Open the grammar file in `packages/go/cypher/grammar`
 - Check that everything is working by using the `ANTLR: Show Grammar Call Graph` command (ctrl+shift+P or equivalent to search the command)
