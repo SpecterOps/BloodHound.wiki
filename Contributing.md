@@ -123,6 +123,6 @@ Documentation that is easy to read and understand is key to ensuring your new fe
 Code comments are the first place to begin documentation. Function-level comments are always appreciated for any new functions that are added, especially library functions. The standard [Go Doc format](https://tip.golang.org/doc/comment) is preferred.
 In-line comments are helpful for explaining why non-obvious code paths are used or walking through complex logic in a more human-readable way.
 
-API updates should be documented in our OpenAPI specs located at `cmd/api/src/docs/json/`. Schema definitions are stored in the `cmd/api/src/docs/json/definitions/` folder and then referenced within the endpoint definitions, which are stored in `cmd/api/src/docs/json/paths/v2/`. Please follow [OpenAPI v3.0](https://swagger.io/specification/) specification standards when updating API documentation. More information can be on the [Code page](https://github.com/SpecterOps/BloodHound/wiki/Code#api-documentation).
+API updates should be documented in our OpenAPI specs located at `packages/go/openapi`. Please follow [OpenAPI v3.0.3](https://spec.openapis.org/oas/v3.0.3.html) specification standards when updating API documentation. More information can be on the [OpenAPI Spec Guide](https://github.com/SpecterOps/BloodHound/wiki/OpenAPI-Spec-Guide.
 
 Lastly, if appropriate your feature may need to be documented on our official documentation page. Please [reach out](https://github.com/SpecterOps/BloodHound/wiki/Contact) to the BloodHound team to discuss further.
