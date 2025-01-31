@@ -31,11 +31,9 @@ If a Pull Request is being planned, please ensure a GitHub issue has been opened
 - Validation is needed to ensure the contribution fits the needs and scope of BHCE
 - The engineering team will assist in refining the requirements and setting clear expectations
 
-Once an issue is submitted, it will be tracked internally. It will start in a triage state, where discussions will take place to address the points mentioned above. After these discussions are completed, if it is indicated that you will be authoring the contribution, you will be informed that work can begin and a pull request can be opened when ready.
+Once we have reviewed the issue internally, we will reach out to let you know everything is good to go. In some cases we may also provide feedback or suggest changes to the proposal as needed.
 
-For Issues, please search our issue board to make sure the bug or feature hasn't already been brought to our attention. If an open issue already exists, this is a great opportunity to add more details, context, and support. If opening a new issue, please fill out each section to the best of your ability. Providing as much information as possible will aid in the triage stage. If it is indicated that the feature or bug fix will not be implemented by you, the issue will be added to our internal work log and work will commence as soon as possible.
-
-If you have any further questions about opening an Issue or Pull Request, please reach out to us in our [community slack](https://ghst.ly/BHSlack)!
+If you have any further questions about opening a Pull Request, please reach out to us in our [community slack](https://ghst.ly/BHSlack)!
 
 ### Git Configuration and Etiquette
 
