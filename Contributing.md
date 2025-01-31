@@ -22,6 +22,21 @@ The following are some general guidelines to follow while writing and submitting
 
 If you need to get you development environment set up you should check out the guide [here](https://github.com/SpecterOps/BloodHound/wiki/Development#running-the-development-environment).
 
+### Before Opening an Issue or Pull Request
+
+If a Pull Request is being planned, please ensure a GitHub issue has been opened first. All Pull Requests must be associated with a GitHub issue (or a Jira ticket for BHE team members), otherwise, it will be closed. The reasons for this are:
+
+- Clear tracking of work related to specific issues
+- The bug or feature may already be in progress internally
+- Validation is needed to ensure the contribution fits the needs and scope of BHCE
+- The engineering team will assist in refining the requirements and setting clear expectations
+
+Once an issue is submitted, it will be tracked internally. It will start in a triage state, where discussions will take place to address the points mentioned above. After these discussions are completed, if it is indicated that you will be authoring the contribution, you will be informed that work can begin and a pull request can be opened when ready.
+
+For Issues, please search our issue board to make sure the bug or feature hasn't already been brought to our attention. If an open issue already exists, this is a great opportunity to add more details, context, and support. If opening a new issue, please fill out each section to the best of your ability. Providing as much information as possible will aid in the triage stage. If it is indicated that the feature or bug fix will not be implemented by you, the issue will be added to our internal work log and work will commence as soon as possible.
+
+If you have any further questions about opening an Issue or Pull Request, please reach out to us in our [community slack](https://ghst.ly/BHSlack)!
+
 ### Git Configuration and Etiquette
 
 All PR submissions will need to come from a separate branch from `main`. We recommend creating a personal fork of the BloodHound repo and creating the branch from there. This will allow you more control over your local environment.
