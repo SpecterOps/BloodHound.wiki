@@ -22,6 +22,8 @@ The following are some general guidelines to follow while writing and submitting
 
 If you need to get you development environment set up you should check out the guide [here](https://github.com/SpecterOps/BloodHound/wiki/Development#running-the-development-environment).
 
+If you're specifically looking to contribute to our documentation, check out our [Contributing to Docs](./Contributing-To-Docs.md) article for specifics!
+
 ### Before Opening an Issue or Pull Request
 
 If a Pull Request is being planned, please ensure a GitHub issue has been opened first. All Pull Requests must be associated with a GitHub issue (or a Jira ticket for BHE team members), otherwise, it will be closed. The reasons for this are:
