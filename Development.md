@@ -85,23 +85,6 @@ The best way to interact with our dev environment is using `just`. There are a n
 
 If you need to reset your databases, just use one of the above `just` commands with `down -v`. This will down the containers and remove the backing volumes, giving you a clean slate.
 
-## Devcontainer
-
-BloodHound Community Edition has a `devcontainer` definition to make it easier to get started contributing. This does currently
-require VS Code (though IntelliJ is currently working on supporting the `devcontainer` spec), but it takes the work out of
-wrangling dependencies on your own. If you do not want to use VS Code or the `devcontainer`, feel free to skip to
-[Prerequisites (Manual)](#prerequisites-manual)
-
-To get started with Dev Containers, follow the official documentation: https://code.visualstudio.com/docs/devcontainers/containers#_getting-started
-
-Once you have your dependencies installed, you can move on to pulling this repository into a dev container by following:
-https://code.visualstudio.com/docs/devcontainers/containers#_quick-start-open-a-git-repository-or-github-pr-in-an-isolated-container-volume
-
-When you get to the portion where you need to specify a repository, use this repository. This will then spin up a new Dev 
-Container volume and start cloning the repository into it. This can take some time, as it needs to download the repository
-and all prerequisites as well. Once complete, you'll be able to see all the files in the project and have access to an integrated
-terminal where you can continue to run dev tools.
-
 # Testing
 
 The BloodHound project encourages strong automated test coverage so we can move quickly without unknowingly breaking much of the app. We have a few different test environments: Go unit tests, Go integration tests, and React unit tests.
