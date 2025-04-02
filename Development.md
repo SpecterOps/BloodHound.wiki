@@ -6,8 +6,9 @@ If you are looking to learn more about how the code is structured and generally 
 
 ## Prerequisites
 
--   A machine or VM with at least 16GB of RAM (assuming running VS Code or another full IDE in the same machine, along with other dev tools)
+-   A machine or VM with at least 16GB of RAM and at least 8 CPU threads (assuming running VS Code or another full IDE in the same machine, along with other dev tools)
     -   It's possible to get away with less RAM, but more is generally going to make developing easier, especially when working with more than toy graphs
+    -   Number of CPU threads doesn't necessarily matter too much, but more threads will make things run a lot better since BloodHound and its tooling works with a decent amount of parallelization
 -   [Just](https://github.com/casey/just)
 -   [Python 3.10](https://www.python.org/downloads/)
 -   [Go 1.23](https://go.dev/dl/)
