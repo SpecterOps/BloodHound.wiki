@@ -22,7 +22,7 @@ The following are some general guidelines to follow while writing and submitting
 
 If you need to get you development environment set up you should check out the guide [here](https://github.com/SpecterOps/BloodHound/wiki/Development#running-the-development-environment).
 
-If you're specifically looking to contribute to our documentation, check out our [Contributing to Docs](./Contributing-To-Docs.md) article for specifics!
+If you're specifically looking to contribute to our documentation, check out our [Documentation Repo](https://github.com/SpecterOps/bloodHound-docs)!
 
 ### Before Opening an Issue or Pull Request
 
