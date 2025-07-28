@@ -69,4 +69,4 @@ https://github.com/tianon/docker-postgres-upgrade/tree/master
 https://github.com/pgautoupgrade/docker-pgautoupgrade
 
 ### Questions or Concerns?
-If you have any questions or need assistance with backing up or restoring your data, please feel free to reach out to the team on our official BloodHound community [Slack](http://bloodhoundhq.slack.com/)! 
+If you have any questions or need assistance with backing up or restoring your data, please feel free to reach out to the team on our official BloodHound community [Slack](https://slack.specterops.io/)!
