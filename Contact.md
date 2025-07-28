@@ -1,6 +1,6 @@
 # Slack
 
-The public Slack team for BloodHound can be found [here](https://bloodhoundgang.herokuapp.com/). This is a great place to learn more, ask questions, or just lurk! A good number of the BloodHound engineering team hang out here and are generally willing to help out when they have some extra time.
+The public Slack team for BloodHound can be found [here](http://slack.specterops.io/). This is a great place to learn more, ask questions, or just lurk! A good number of the BloodHound engineering team hang out here and are generally willing to help out when they have some extra time.
 
 # GitHub Issues
 
