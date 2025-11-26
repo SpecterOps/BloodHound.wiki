@@ -22,9 +22,6 @@
 │   ├── go
 │   |   └── ...
 |   |
-|   ├── python
-│   |   └── beagle
-|   |
 │   └── javascript
 │       └── ...
 |
@@ -78,13 +75,6 @@ to initialize the necessary configurations and be sure the testing databases are
 
 You can then use the normal testing options in VS Code to discover tests and run them (Testing charm, test run options inline
 in files, etc).
-
-### Beagle
-
-The BloodHound team maintains a Python tool called [`beagle`](./packages/python/beagle/README.md), which is currently found
-in `/packages/python/beagle`. Simply run `just show` to see all plans that beagle is capable of running (tests and builds).
-You can run `just test -avi` to run all API and UI tests with integration tests enabled. Or you can run `just test -avi <plan_name>`
-to run all tests from a specific plan with integration tests enabled.
 
 ## Mocks
 

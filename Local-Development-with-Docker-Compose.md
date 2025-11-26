@@ -32,7 +32,7 @@ BloodHound supports configuring many options through either environment variable
 
 ## Integration Test Configuration
 
-BloodHound has many integration/E2E tests in its suite. These can either be exercised through your IDE or using `beagle`. However, you'll need to define real databases for these integration tests to run against and pass a configuration as an environment variable. The configuration that gets used by default (when using VS Code or `just`) is `local-harnesses/integration.config.json` which is made from the corresponding template when you run `just init`. Normally you shouldn't need to alter this file, but if you need to pass different API config values, this is the file to change.
+BloodHound has many integration/E2E tests in its suite. These can either be exercised through your IDE or using `stbernard`. However, you'll need to define real databases for these integration tests to run against and pass a configuration as an environment variable. The configuration that gets used by default (when using VS Code or `just`) is `local-harnesses/integration.config.json` which is made from the corresponding template when you run `just init`. Normally you shouldn't need to alter this file, but if you need to pass different API config values, this is the file to change.
 
 The testing databases are defined in `docker-compose.testing.yml` and there's a useful `just` recipe to get them started up.
 

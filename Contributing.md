@@ -92,7 +92,7 @@ Please use the available labels on your PRs to help easily indicate state outsid
 
 * [user interface](https://github.com/SpecterOps/BloodHound/labels/user%20interface) - This label is to easily identify that a PR contains changes to the frontend UI code. The goal is to provide an easy way for primarily frontend engineers to select PRs to review.
 
-* [tooling](https://github.com/SpecterOps/BloodHound/labels/tooling) - This label is for changesets that add/remove/update developer tooling (Docker Compose files, Beagle, St Bernard, GraphGen, etc).
+* [tooling](https://github.com/SpecterOps/BloodHound/labels/tooling) - This label is for changesets that add/remove/update developer tooling (Docker Compose files, St Bernard, GraphGen, etc).
 
 ### Code Style and Formatting
 
