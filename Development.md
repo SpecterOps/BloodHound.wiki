@@ -40,6 +40,16 @@ Building locally requires simply running `just build`. At the end, all the artif
 
 If you're getting started for the first time, or want to reset your configuration files, you can use `just init` to get everything setup with defaults. No manual configuration should be required unless you want to change how the system runs in some way.
 
+## Developing on a local version of DAWGS
+
+[DAWGS](https://github.com/SpecterOps/DAWGS) provides the interface layer between the BloodHound application the underlying graph database. By default, deploying a development environment will pull and run the currently released  production version. If you need to utilize a local version of DAWGS, either for testing changes from another engineer, or to develop your own:
+
+1. Clone the DAWGS repo locally into your development environment.
+2. In your Docker Compose file ([here](https://github.com/SpecterOps/BloodHound/blob/ececb57cd4aa3838c48a7fd8905548f211c97810/docker-compose.dev.yml) is the default development config), on the `bh-api` container, change the local path for the `/dawgs` mount to your locally cloned DAWGS.
+3. In your [go.work](https://github.com/SpecterOps/BloodHound/blob/main/go.work) file, uncomment the `dawgs` reference, and ensure it properly addresses your locally cloned DAWGS repo.
+
+With these changes, `just bh-dev` will utilize your local DAWGS code.
+
 ### Config files
 
 The following is a map of where you can find the configuration files that govern this system:
