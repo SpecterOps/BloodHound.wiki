@@ -98,6 +98,20 @@ The best way to interact with our dev environment is using `just`. There are a n
 
 If you need to reset your databases, just use one of the above `just` commands with `down -v`. This will down the containers and remove the backing volumes, giving you a clean slate.
 
+### Recreating the Default Admin dev flow
+
+If you need to reset the default admin user without clearing your databases, run BloodHound with `bhe_recreate_default_admin=true` as a one-time environment variable. The admin will be recreated on startup using the values from your `default_admin` config. This flag should only be set on the command line as an env variable, not in your config file. 
+
+Recommended workflow:
+1. Set the `default_admin` fields in your config to whatever you want the admin to look like (see the [example config](https://github.com/SpecterOps/BloodHound/wiki/Using-Environment-Variables-For-Sensitive-Configuration#how-environment-variables-in-bloodhound-work)).
+2. Start BloodHound with the env var on the command line:
+
+   ```bash
+   bhe_recreate_default_admin=true just bh-dev
+   ```
+
+3. Omit the env var on subsequent runs.
+
 # Testing
 
 The BloodHound project encourages strong automated test coverage so we can move quickly without unknowingly breaking much of the app. We have a few different test environments: Go unit tests, Go integration tests, and React unit tests.
