@@ -77,3 +77,13 @@ and using environment variables for your security needs.
     -   `bhe_default_admin_email_address`
     -   `bhe_default_admin_first_name`
     -   `bhe_default_admin_last_name`
+
+## Recreating the Default Admin
+
+While most BloodHound configuration is interchangeable between the config file and environment variables, `bhe_recreate_default_admin` should only be set as a one-time environment variable (once per database), and not as a set config.
+
+When set to `true`, BloodHound recreates the default admin user on startup and a new random password is generated and shown once in the application logs. This is useful when you've lost access to the admin account or you want to reset it. To trigger the recreate default admin flow, add it as a one-time environment variable on the command line when running the application:
+
+```bash
+bhe_recreate_default_admin=true just bh-dev
+```
