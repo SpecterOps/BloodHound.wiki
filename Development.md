@@ -98,7 +98,7 @@ The best way to interact with our dev environment is using `just`. There are a n
 
 If you need to reset your databases, just use one of the above `just` commands with `down -v`. This will down the containers and remove the backing volumes, giving you a clean slate.
 
-### Recreating the Default Admin dev flow
+### Recreating the Default Admin
 
 If you need to reset the default admin user without clearing your databases, run BloodHound with `bhe_recreate_default_admin=true` as a one-time environment variable. The admin will be recreated on startup using the values from your `default_admin` config. This flag should only be set on the command line as an env variable, not in your config file. 
 
