@@ -14,7 +14,7 @@ For the following JSON configuration:
         "principal_name": "admin",
         "first_name": "BloodHound",
         "last_name": "Admin",
-        "email_address": "spam@example.com"
+        "email_address": "admin@example.com"
     }
 }
 ```
@@ -24,7 +24,7 @@ You can provide each option as an environment variable:
 `bhe_default_admin_principal_name=admin`
 `bhe_default_admin_first_name=BloodHound`
 `bhe_default_admin_last_name=Admin`
-`bhe_default_admin_principal_email=spam@example.com`
+`bhe_default_admin_principal_email=admin@example.com`
 
 ### Passing Environment Variables Through to Docker Container
 
